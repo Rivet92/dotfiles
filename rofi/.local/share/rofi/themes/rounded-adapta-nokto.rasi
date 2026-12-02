@@ -1,0 +1,19 @@
+/* ROUNDED THEME FOR ROFI */
+/* Adapta Nokto palette */
+
+* {
+    bg0:    #222D32F2;
+    bg1:    #29353B;
+    bg2:    #3F4A5080;
+    bg3:    #00BCD4F2;
+    fg0:    #CFD8DC;
+    fg1:    #FFFFFF;
+    fg2:    #CFD8DC;
+    fg3:    #607D8B;
+}
+
+@import "template/rounded-template.rasi"
+
+element selected {
+    text-color: @bg1;
+}

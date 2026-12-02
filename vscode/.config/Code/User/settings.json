@@ -1,0 +1,13 @@
+{
+    "workbench.colorTheme": "Adapted-Dark-VSCode-Plus",
+    "editor.fontFamily": "'NotoMono Nerd Font Mono', 'Droid Sans Mono', monospace",
+    "workbench.settings.applyToAllProfiles": [
+        "editor.fontFamily"
+    ],
+    "window.titleBarStyle": "native",
+    "window.menuBarVisibility": "toggle",
+    "chat.editor.preferCopilotHarness": false,
+    "chat.extensionUnification.enabled": false,
+    "chat.unifiedAgentsBar.enabled": true,
+    "chat.disableAIFeatures": true
+}

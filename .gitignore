@@ -1,0 +1,8 @@
+# secretos y estado local
+opencode/.config/opencode/service.json
+**/fish_variables
+**/__pycache__/
+*.pyc
+*.log
+*.lock
+.DS_Store

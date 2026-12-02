@@ -1,0 +1,22 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "source": "arch_small",
+  },
+  "modules": [
+    "title",
+    "break",
+    "cpu",
+    "gpu",
+    "memory",
+    "kernel",
+    "uptime",
+    "packages",
+    "theme",
+    "icons",
+    "font",
+    "terminalfont",
+    "break",
+    "colors"
+  ]
+}
