@@ -11,3 +11,4 @@ alias grep="rg"
 # DISCO
 alias df="duf"
 alias du="dust"
+
