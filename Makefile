@@ -25,7 +25,7 @@ PACKAGES := \
 
 .DEFAULT_GOAL := help
 
-.PHONY: help check-stow stow unstow restow check list
+.PHONY: help check-stow stow unstow restow adopt check list
 
 help:
 	@echo "Uso:"
@@ -33,6 +33,7 @@ help:
 	@echo "  make stow     Crea los enlaces en $(TARGET)"
 	@echo "  make unstow   Elimina los enlaces"
 	@echo "  make restow   Rehace los enlaces"
+	@echo "  make adopt    Adopta los archivos existentes en $(TARGET) (revisa git diff)"
 	@echo "  make list     Lista los paquetes"
 	@echo
 	@echo "Paquetes: $(PACKAGES)"
@@ -49,6 +50,9 @@ unstow: check-stow
 
 restow: check-stow
 	$(STOW) $(STOW_FLAGS) -R -t "$(TARGET)" $(PACKAGES)
+
+adopt: check-stow
+	$(STOW) $(STOW_FLAGS) --adopt -t "$(TARGET)" $(PACKAGES)
 
 check: check-stow
 	$(STOW) $(STOW_FLAGS) -n -t "$(TARGET)" $(PACKAGES)

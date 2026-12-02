@@ -29,4 +29,5 @@ make help     # muestra la ayuda
 ```
 
 Si ya existen archivos en `$HOME`, Stow no los sobrescribe: retíralos
-o usa `stow --adopt`.
+o usa `make adopt` (equivale a `stow --adopt`). Después revisa `git diff`
+y commitea los cambios que quieras conservar.
