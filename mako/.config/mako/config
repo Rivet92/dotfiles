@@ -1,0 +1,12 @@
+# 5 s en pantalla aunque la app pida "nunca"
+default-timeout=5000
+ignore-timeout=1
+
+# Apilado e historial de caducadas
+max-visible=3
+max-history=50
+history=1
+
+# Las críticas se quedan hasta cerrarlas
+[urgency=critical]
+default-timeout=0

@@ -12,6 +12,7 @@ PACKAGES := \
 	foot \
 	gtk \
 	hypr \
+	mako \
 	nwg-look \
 	opencode \
 	rofi \
