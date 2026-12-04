@@ -30,7 +30,8 @@ button:hover {
 }
 
 #workspaces button {
-    padding: 0 8px;
+    padding: 0 6px;
+    min-width: 16px;
     background: transparent;
     color: #CFD8DC;
 }
@@ -56,6 +57,7 @@ button:hover {
 }
 
 #network,
+#custom-updates,
 #pulseaudio,
 #battery,
 #tray,
@@ -67,6 +69,7 @@ button:hover {
 }
 
 #network:hover,
+#custom-updates:hover,
 #pulseaudio:hover,
 #battery:hover,
 #clock:hover {
