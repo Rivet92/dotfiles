@@ -46,7 +46,7 @@ y commitea los cambios que quieras conservar.
 | `mako` | Notificaciones |
 | `nwg-look` | Preferencias de GTK |
 | `opencode` | Configuración de OpenCode |
-| `qt` | Tema de Qt: `qt5ct`, `qt6ct` y Kvantum |
+| `qt` | Tema de Qt: `qt5ct`, `qt6ct`, Kvantum y override de OpenSCAD |
 | `rofi` | Lanzador |
 | `thefuck` | Corrector de comandos |
 | `vscode` | Visual Studio Code |
@@ -67,11 +67,20 @@ Las aplicaciones GTK y Qt comparten el mismo lenguaje visual:
 | Fuente | `Adwaita Sans 10` |
 | Tema Qt | `KvAdaptaDark` (Kvantum), variante oscura de Adapta |
 | Estilo Qt | `kvantum` en `qt5ct` y `qt6ct` |
-| Variable | `QT_QPA_PLATFORMTHEME=qt6ct;qt5ct` (en `hypr/…/envvars.lua`) |
+| Variable | `QT_QPA_PLATFORMTHEME=qt6ct` y `QT_STYLE_OVERRIDE=kvantum` (en `hypr/…/envvars.lua`) |
 
-Qt 6 usa `qt6ct` y Qt 5 usa `qt5ct`; ambos leen el tema de Kvantum definido en
-`qt/.config/Kvantum/kvantum.kvconfig`. La variable solo afecta a procesos
-nuevos, así que hay que reiniciar la sesión de Hyprland tras cambiarla.
+Qt no admite listas separadas por `;` en `QT_QPA_PLATFORMTHEME`, así que:
+
+- **Qt 6** usa el platform theme `qt6ct` (variable global).
+- **Qt 5** se queda sin platform theme global; `QT_STYLE_OVERRIDE=kvantum`
+  fuerza el estilo y su paleta oscura para esas apps.
+- **OpenSCAD** (Qt 5) arranca con `qt5ct` mediante
+  `qt/.local/share/applications/openscad.desktop`, para tener además la
+  fuente y los iconos correctos.
+
+Ambos leen el tema de Kvantum definido en `qt/.config/Kvantum/kvantum.kvconfig`.
+Las variables solo afectan a procesos nuevos: reinicia la sesión de Hyprland
+tras cambiarlas.
 
 Paquetes necesarios en Arch:
 
