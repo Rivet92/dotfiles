@@ -31,3 +31,56 @@ make help     # muestra la ayuda
 Si ya existen archivos en `$HOME`, Stow no los sobrescribe: retíralos
 o usa `make adopt` (equivale a `stow --adopt`). Después revisa `git diff`
 y commitea los cambios que quieras conservar.
+
+## Paquetes
+
+| Paquete | Contenido |
+| --- | --- |
+| `bin` | Scripts propios en `~/.local/bin` |
+| `bottom` | Monitor de sistema |
+| `fastfetch` | Información del sistema |
+| `fish` | Shell y prompt |
+| `foot` | Terminal |
+| `gtk` | Configuración GTK 3 / GTK 4 |
+| `hypr` | Hyprland, hyprlock y hyprpaper |
+| `mako` | Notificaciones |
+| `nwg-look` | Preferencias de GTK |
+| `opencode` | Configuración de OpenCode |
+| `qt` | Tema de Qt: `qt5ct`, `qt6ct` y Kvantum |
+| `rofi` | Lanzador |
+| `thefuck` | Corrector de comandos |
+| `vscode` | Visual Studio Code |
+| `wallpapers` | Fondos de pantalla |
+| `waybar` | Barra de estado |
+| `xdg-desktop-portal` | Portales XDG |
+| `xdg-user-dirs` | Directorios de usuario |
+| `xsettingsd` | Ajustes XSETTINGS |
+
+## Apariencia (GTK + Qt)
+
+Las aplicaciones GTK y Qt comparten el mismo lenguaje visual:
+
+| Parte | Configuración |
+| --- | --- |
+| Tema GTK | `Adapta-Nokto-Eta` |
+| Iconos | `Papirus-Dark` |
+| Fuente | `Adwaita Sans 10` |
+| Tema Qt | `KvAdaptaDark` (Kvantum), variante oscura de Adapta |
+| Estilo Qt | `kvantum` en `qt5ct` y `qt6ct` |
+| Variable | `QT_QPA_PLATFORMTHEME=qt6ct;qt5ct` (en `hypr/…/envvars.lua`) |
+
+Qt 6 usa `qt6ct` y Qt 5 usa `qt5ct`; ambos leen el tema de Kvantum definido en
+`qt/.config/Kvantum/kvantum.kvconfig`. La variable solo afecta a procesos
+nuevos, así que hay que reiniciar la sesión de Hyprland tras cambiarla.
+
+Paquetes necesarios en Arch:
+
+```bash
+sudo pacman -S stow qt5ct qt6ct kvantum kvantum-qt5 \
+  adapta-gtk-theme papirus-icon-theme adwaita-fonts nwg-look
+```
+
+> **Stow y apps que reescriben su configuración:** `qt6ct`, `qt5ct` y
+> `nwg-look` guardan su `.conf` desde la GUI y pueden sustituir el enlace
+> simbólico por un archivo real. Si `make check` avisa de conflictos, vuelve a
+> ejecutar `make stow` o usa `make adopt` para quedarte con los cambios.

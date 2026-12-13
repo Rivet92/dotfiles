@@ -15,6 +15,7 @@ PACKAGES := \
 	mako \
 	nwg-look \
 	opencode \
+	qt \
 	rofi \
 	thefuck \
 	vscode \
