@@ -74,9 +74,12 @@ Qt no admite listas separadas por `;` en `QT_QPA_PLATFORMTHEME`, así que:
 - **Qt 6** usa el platform theme `qt6ct` (variable global).
 - **Qt 5** se queda sin platform theme global; `QT_STYLE_OVERRIDE=kvantum`
   fuerza el estilo y su paleta oscura para esas apps.
-- **OpenSCAD** (Qt 5) arranca con `qt5ct` mediante
-  `qt/.local/share/applications/openscad.desktop`, para tener además la
-  fuente y los iconos correctos.
+- **OpenSCAD** (Qt 5) arranca con `qt5ct` y estilo `Fusion` mediante
+  `qt/.local/share/applications/openscad.desktop`, usando la paleta oscura
+  `qt/.config/qt5ct/colors/adapta.conf`. Se usa Fusion en lugar de Kvantum
+  porque las entradas de menú de Kvantum son tan altas que el menú *Editar*
+  se salía de la pantalla (1280×800 lógicos) y *Preferencias* quedaba
+  inaccesible.
 
 Ambos leen el tema de Kvantum definido en `qt/.config/Kvantum/kvantum.kvconfig`.
 Las variables solo afectan a procesos nuevos: reinicia la sesión de Hyprland
