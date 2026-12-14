@@ -46,3 +46,15 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+-- Thunar file operation dialogs (copy/move/delete progress) as floating windows
+hl.window_rule({
+    name  = "thunar-progress-float",
+    match = {
+        class = "(?i)^thunar$",
+        title = "^(Progreso de las operaciones de archivo|File Operation Progress)$",
+    },
+
+    float = true,
+    center = true,
+})
